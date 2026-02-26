@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Astana Events — главная</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg-primary: #0b0b10;
+        --accent-from: #ff2e63;
+        --accent-to: #ff6b6b;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --border: rgba(255, 255, 255, 0.12);
+        --text-main: #f5f5f5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+          sans-serif;
+        background: radial-gradient(circle at top, #1a1a25 0, #0b0b10 45%, #050509 100%);
+        color: var(--text-main);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        border: none;
+        background: none;
+        cursor: pointer;
+      }
+
+      .page {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .gradient-text {
+        background: linear-gradient(120deg, var(--accent-from), var(--accent-to));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .blob {
+        position: fixed;
+        border-radius: 999px;
+        filter: blur(40px);
+        opacity: 0.55;
+        pointer-events: none;
+        z-index: 0;
+        animation: blobFloat 16s ease-in-out infinite;
+      }
+
+      .blob-1 {
+        top: -90px;
+        left: -100px;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle at 30% 30%, #ff6b6b, transparent 60%);
+      }
+
+      .blob-2 {
+        top: 50%;
+        right: -120px;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle at 30% 30%, #ff2e63, transparent 60%);
+      }
+
+      .blob-3 {
+        bottom: -120px;
+        left: 20%;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle at 30% 30%, #ff9a9e, transparent 60%);
+      }
+
+      @keyframes blobFloat {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        33% {
+          transform: translate3d(20px, -20px, 0) scale(1.05);
+        }
+        66% {
+          transform: translate3d(-12px, 16px, 0) scale(0.96);
+        }
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+
+      .glass-card {
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent),
+          radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.04), transparent),
+          var(--card-bg);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(18px);
+      }
+
+      .event-card-hover {
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      }
+
+      .event-card-hover:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 0 32px rgba(255, 46, 99, 0.55);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+
+      .navbar {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        z-index: 30;
+        padding: 10px 16px;
+        transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+      }
+
+      .navbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .navbar-scrolled {
+        background: rgba(0, 0, 0, 0.5);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(16px);
+      }
+
+      .logo-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .logo-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, #ff2e63, #ff6b6b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 24px rgba(255, 46, 99, 0.8);
+        font-size: 18px;
+      }
+
+      .logo-text-title {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .logo-text-sub {
+        font-size: 11px;
+        color: rgba(245, 245, 245, 0.6);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.74);
+        background: none;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: #ffffff;
+      }
+
+      .nav-cta {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: linear-gradient(120deg, #ff2e63, #ff6b6b);
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: 0 0 24px rgba(255, 46, 99, 0.8);
+        transition: filter 0.2s ease;
+      }
+
+      .nav-cta:hover {
+        filter: brightness(1.1);
+      }
+
+      .nav-auth {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .nav-auth a {
+        text-decoration: underline;
+      }
+
+      .nav-burger {
+        display: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-burger span {
+        display: block;
+        width: 16px;
+        height: 2px;
+        border-radius: 999px;
+        background: white;
+        position: relative;
+      }
+
+      .nav-burger span::before,
+      .nav-burger span::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 16px;
+        height: 2px;
+        border-radius: 999px;
+        background: white;
+        transition: transform 0.2s ease, top 0.2s ease, bottom 0.2s ease, opacity 0.2s ease;
+      }
+
+      .nav-burger span::before {
+        top: -5px;
+      }
+
+      .nav-burger span::after {
+        bottom: -5px;
+      }
+
+      .nav-burger.open span {
+        background: transparent;
+      }
+
+      .nav-burger.open span::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+
+      .nav-burger.open span::after {
+        bottom: 0;
+        transform: rotate(-45deg);
+      }
+
+      .nav-mobile {
+        display: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(0, 0, 0, 0.85);
+        padding: 8px 16px 12px;
+        font-size: 14px;
+      }
+
+      .nav-mobile-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .nav-mobile button {
+        text-align: left;
+        padding: 8px 12px;
+        border-radius: 12px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .nav-mobile button:hover {
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        padding-top: 80px;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding-inline: 16px;
+      }
+
+      section {
+        padding-block: 32px;
+      }
+
+      h1 {
+        font-size: 30px;
+        line-height: 1.15;
+        margin: 16px 0 8px;
+      }
+
+      @media (min-width: 768px) {
+        h1 {
+          font-size: 40px;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      @media (max-width: 1023px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .hero-badge-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, #ff2e63, #ff6b6b);
+      }
+
+      .hero-sub {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 420px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .btn-primary {
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        background: linear-gradient(120deg, #ff2e63, #ff6b6b);
+        color: white;
+        box-shadow: 0 0 26px rgba(255, 46, 99, 0.9);
+      }
+
+      .btn-secondary {
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .hero-meta {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.7);
+        align-items: center;
+      }
+
+      .divider {
+        width: 1px;
+        height: 32px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-card {
+        border-radius: 22px;
+        padding: 16px;
+        box-shadow: 0 0 38px rgba(0, 0, 0, 0.9);
+      }
+
+      .hero-card-main {
+        border-radius: 18px;
+        padding: 14px;
+        background: radial-gradient(circle at 20% 0, #ff6b6b, #12030c);
+        margin-bottom: 10px;
+        font-size: 13px;
+      }
+
+      .hero-card-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 4px 0 6px;
+      }
+
+      .hero-mini-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .hero-mini-card {
+        border-radius: 16px;
+        padding: 8px 10px;
+      }
+
+      .mini-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 4px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .section-sub {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.68);
+        max-width: 460px;
+      }
+
+      .map-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      @media (max-width: 900px) {
+        .map-wrapper {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .map-card {
+        border-radius: 22px;
+        overflow: hidden;
+      }
+
+      .map-iframe {
+        width: 100%;
+        height: 320px;
+        border: none;
+      }
+
+      @media (min-width: 640px) {
+        .map-iframe {
+          height: 380px;
+        }
+      }
+
+      .map-side {
+        border-radius: 22px;
+        padding: 14px;
+      }
+
+      .map-list {
+        margin-top: 10px;
+        font-size: 13px;
+      }
+
+      .map-event {
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+      }
+
+      .map-event:last-child {
+        border-bottom: none;
+      }
+
+      .map-event.active {
+        color: #ff9aa9;
+      }
+
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 900px) {
+        .events-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .events-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .event-card {
+        border-radius: 20px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .event-tag {
+        font-size: 11px;
+        border-radius: 999px;
+        padding: 2px 8px;
+        background: rgba(0, 0, 0, 0.4);
+        display: inline-block;
+        margin-bottom: 2px;
+      }
+
+      .event-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .event-meta {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .event-meta span {
+        display: block;
+      }
+
+      .event-footer {
+        margin-top: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .btn-small {
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .btn-small-primary {
+        background: linear-gradient(120deg, #ff2e63, #ff6b6b);
+        color: white;
+      }
+
+      .btn-small-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .cta {
+        margin-top: 8px;
+      }
+
+      .cta-banner {
+        position: relative;
+        border-radius: 24px;
+        padding: 16px;
+        background:
+          radial-gradient(circle at 20% 0, #ff2e63, #12030c),
+          radial-gradient(circle at 80% 100%, #ff6b6b, #0b0b10);
+        overflow: hidden;
+      }
+
+      .cta-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.85));
+      }
+
+      .cta-inner {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+      }
+
+      @media (max-width: 900px) {
+        .cta-inner {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .cta-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .cta-text {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 420px;
+      }
+
+      .cta-form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      @media (min-width: 640px) {
+        .cta-row {
+          flex-direction: row;
+        }
+      }
+
+      .cta-input {
+        flex: 1;
+        border-radius: 999px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(0, 0, 0, 0.4);
+        color: white;
+        outline: none;
+        font-size: 13px;
+      }
+
+      .cta-input::placeholder {
+        color: rgba(245, 245, 245, 0.5);
+      }
+
+      .cta-button {
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        background: linear-gradient(120deg, #ff2e63, #ff6b6b);
+        color: white;
+        box-shadow: 0 0 24px rgba(255, 46, 99, 0.8);
+      }
+
+      .cta-note {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      @media (max-width: 767px) {
+        .nav-links {
+          display: none;
+        }
+
+        .nav-burger {
+          display: inline-flex;
+        }
+
+        main {
+          padding-top: 76px;
+        }
+
+        section {
+          padding-block: 28px;
+        }
+
+        h1 {
+          font-size: 26px;
+        }
+
+        .hero-meta {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+
+      <header class="navbar" id="navbar">
+        <div class="navbar-inner">
+          <a href="index.html" class="logo-wrapper">
+            <div class="logo-circle">🎟</div>
+            <div>
+              <div class="logo-text-title">Astana Events</div>
+              <div class="logo-text-sub">Платформа городских событий</div>
+            </div>
+          </a>
+          <nav class="nav-links">
+            <a class="nav-link" href="#hero">Главная</a>
+            <a class="nav-link" href="#map">Карта</a>
+            <a class="nav-link" href="events.html">Все события</a>
+            <a class="nav-link" href="auth.html">Аккаунт</a>
+            <a class="nav-cta" href="payment.html">Купить билет</a>
+          </nav>
+          <button class="nav-burger" id="navBurger" aria-label="Меню">
+            <span></span>
+          </button>
+        </div>
+        <div class="nav-mobile" id="navMobile">
+          <div class="nav-mobile-inner">
+            <button onclick="location.href='#hero'">Главная</button>
+            <button onclick="location.href='#map'">Карта</button>
+            <button onclick="location.href='events.html'">Все события</button>
+            <button onclick="location.href='auth.html'">Аккаунт</button>
+            <button class="nav-cta" onclick="location.href='payment.html'">
+              Купить билет
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section id="hero">
+          <div class="container hero-grid">
+            <div>
+              <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                <span>Концерты, фестивали и спорт в Астане</span>
+              </div>
+              <h1>
+                <span class="gradient-text">Найди лучшие события Астаны</span>
+              </h1>
+              <p class="hero-sub">
+                Интерактивная карта города, удобный каталог и моментальная оплата.
+                Алый акцент, как энергия живого концерта.
+              </p>
+              <div class="hero-buttons">
+                <button class="btn-primary" onclick="location.href='#map'">
+                  Смотреть на карте
+                </button>
+                <button class="btn-secondary" onclick="location.href='events.html'">
+                  Все события
+                </button>
+              </div>
+              <div class="hero-meta">
+                <div>
+                  <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.5);">
+                    Сегодня
+                  </div>
+                  <div style="font-size:13px;">32 события в Астане</div>
+                </div>
+                <div class="divider"></div>
+                <div style="font-size:12px;">
+                  <div>95% гостей рекомендуют друзьям</div>
+                  <div style="font-size:11px;color:rgba(255,255,255,0.6);">
+                    Электронные билеты за пару секунд
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="glass-card hero-card">
+                <div class="hero-card-main">
+                  <div style="font-size:11px;color:rgba(255,255,255,0.7);">
+                    Главный ивент недели
+                  </div>
+                  <div class="hero-card-title">
+                    Концерт Димаша в Астана Арене
+                  </div>
+                  <div style="font-size:12px;color:rgba(255,255,255,0.85);margin-bottom:6px;">
+                    📍 Астана Арена • 15 марта, 20:00
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;">
+                    <div>
+                      <div style="font-size:11px;color:rgba(255,255,255,0.65);">
+                        Свободно мест
+                      </div>
+                      <div style="font-size:14px;font-weight:600;">1 200</div>
+                    </div>
+                    <button
+                      class="btn-small btn-small-secondary"
+                      onclick="location.href='payment.html?event=dimash&price=15000'"
+                    >
+                      Купить от 15 000 ₸
+                    </button>
+                  </div>
+                </div>
+                <div class="hero-mini-grid">
+                  <div class="glass-card hero-mini-card">
+                    <div class="mini-label">Сегодня</div>
+                    <div>12 событий</div>
+                  </div>
+                  <div class="glass-card hero-mini-card">
+                    <div class="mini-label">На выходных</div>
+                    <div>27 событий</div>
+                  </div>
+                  <div class="glass-card hero-mini-card">
+                    <div class="mini-label">Фестивали</div>
+                    <div>8 активных</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MAP -->
+        <section id="map">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <div class="section-title">Карта событий Астаны</div>
+                <p class="section-sub">
+                  Полноценная карта: можно двигать, масштабировать, смотреть районы.
+                  Метки показывают ключевые площадки города.
+                </p>
+              </div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.65);">
+                Нажмите на площадку — справа появятся детали
+              </div>
+            </div>
+            <div class="map-wrapper">
+              <div class="glass-card map-card">
+                <!-- Встроенная интерактивная карта Яндекс (центр Астаны) -->
+                <iframe
+                  class="map-iframe"
+                  src="https://yandex.com/map-widget/v1/?um=constructor%3A9f9b3f7c5a2a34f9b6ff-example-astana&source=constructor"
+                  title="Карта Астаны"
+                ></iframe>
+              </div>
+              <div class="glass-card map-side">
+                <div style="font-size:13px;color:rgba(255,255,255,0.75);">
+                  Выберите площадку:
+                </div>
+                <div class="map-list" id="mapList">
+                  <div class="map-event active" data-event="dimash">
+                    <strong>Астана Арена</strong><br />
+                    Концерт Димаша • 15 марта, 20:00 • от 15 000 ₸
+                  </div>
+                  <div class="map-event" data-event="jazz">
+                    <strong>KazMedia Hall</strong><br />
+                    Astana Jazz Night • 22 марта, 19:30 • от 8 500 ₸
+                  </div>
+                  <div class="map-event" data-event="standup">
+                    <strong>Astana Hub</strong><br />
+                    Stand‑up вечер • 5 апреля, 19:00 • от 5 000 ₸
+                  </div>
+                  <div class="map-event" data-event="barys">
+                    <strong>Barys Arena</strong><br />
+                    Хоккейный матч • 10 апреля, 19:30 • от 4 000 ₸
+                  </div>
+                </div>
+                <div id="mapDetail" style="margin-top:10px;font-size:13px;">
+                  <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.55);">
+                    Выбрано
+                  </div>
+                  <div id="mapDetailTitle" style="margin-top:4px;font-weight:600;">
+                    Концерт Димаша в Астана Арене
+                  </div>
+                  <div id="mapDetailInfo" style="margin-top:4px;">
+                    15 марта 2026, 20:00 • от 15 000 ₸ • 1 200 свободных мест
+                  </div>
+                  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button
+                      class="btn-small btn-small-primary"
+                      onclick="location.href='payment.html?event=dimash&price=15000'"
+                    >
+                      Купить билет
+                    </button>
+                    <button
+                      class="btn-small btn-small-secondary"
+                      onclick="location.href='events.html'"
+                    >
+                      Все события
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PREVIEW EVENTS -->
+        <section>
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <div class="section-title">Горячие события недели</div>
+                <p class="section-sub">
+                  Три главных повода выйти из дома. Полный список с фильтрами —
+                  на странице «Все события».
+                </p>
+              </div>
+              <button
+                class="btn-small btn-small-primary"
+                onclick="location.href='events.html'"
+              >
+                Открыть все события
+              </button>
+            </div>
+            <div class="events-grid">
+              <article class="glass-card event-card event-card-hover">
+                <span class="event-tag">Концерт • Главный ивент</span>
+                <div class="event-title">Концерт Димаша</div>
+                <div class="event-meta">
+                  <span>📍 Астана Арена</span>
+                  <span>15 марта 2026, 20:00</span>
+                  <span>от 15 000 ₸</span>
+                </div>
+                <div class="event-footer">
+                  <span>1 200 мест</span>
+                  <button
+                    class="btn-small btn-small-primary"
+                    onclick="location.href='payment.html?event=dimash&price=15000'"
+                  >
+                    Купить
+                  </button>
+                </div>
+              </article>
+              <article class="glass-card event-card event-card-hover">
+                <span class="event-tag">Джаз • Атмосфера</span>
+                <div class="event-title">Astana Jazz Night</div>
+                <div class="event-meta">
+                  <span>📍 KazMedia Hall</span>
+                  <span>22 марта 2026, 19:30</span>
+                  <span>от 8 500 ₸</span>
+                </div>
+                <div class="event-footer">
+                  <span>320 мест</span>
+                  <button
+                    class="btn-small btn-small-primary"
+                    onclick="location.href='payment.html?event=jazz&price=8500'"
+                  >
+                    Купить
+                  </button>
+                </div>
+              </article>
+              <article class="glass-card event-card event-card-hover">
+                <span class="event-tag">Stand‑up • Вечер</span>
+                <div class="event-title">Stand‑up в Astana Hub</div>
+                <div class="event-meta">
+                  <span>📍 Astana Hub</span>
+                  <span>5 апреля 2026, 19:00</span>
+                  <span>от 5 000 ₸</span>
+                </div>
+                <div class="event-footer">
+                  <span>80 мест</span>
+                  <button
+                    class="btn-small btn-small-primary"
+                    onclick="location.href='payment.html?event=standup&price=5000'"
+                  >
+                    Купить
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+          <div class="container">
+            <div class="cta-banner">
+              <div class="cta-overlay"></div>
+              <div class="cta-inner">
+                <div>
+                  <div class="cta-title">
+                    Не пропусти лучшие события города
+                  </div>
+                  <div class="cta-text">
+                    Подпишись и первым получай подборки концертов, фестивалей и
+                    спортивных мероприятий в Астане.
+                  </div>
+                </div>
+                <form class="cta-form" onsubmit="event.preventDefault(); alert('Подписка оформлена (демо).');">
+                  <div class="cta-row">
+                    <input
+                      type="email"
+                      class="cta-input"
+                      required
+                      placeholder="Ваш email"
+                    />
+                    <button class="cta-button">Подписаться</button>
+                  </div>
+                  <div class="cta-note">
+                    Можно отписаться в любой момент. Мы не рассылаем спам.
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Navbar scroll
+      const navbar = document.getElementById('navbar');
+      function handleScroll() {
+        if (!navbar) return;
+        if (window.scrollY > 50) {
+          navbar.classList.add('navbar-scrolled');
+        } else {
+          navbar.classList.remove('navbar-scrolled');
+        }
+      }
+      handleScroll();
+      window.addEventListener('scroll', handleScroll);
+
+      // Burger
+      const navBurger = document.getElementById('navBurger');
+      const navMobile = document.getElementById('navMobile');
+      if (navBurger && navMobile) {
+        navBurger.addEventListener('click', () => {
+          const open = navMobile.style.display === 'block';
+          navMobile.style.display = open ? 'none' : 'block';
+          navBurger.classList.toggle('open', !open);
+        });
+      }
+
+      // "Карта" — выбор площадки (просто меняем текст справа)
+      const eventsData = {
+        dimash: {
+          title: 'Концерт Димаша в Астана Арене',
+          info: '15 марта 2026, 20:00 • от 15 000 ₸ • 1 200 свободных мест',
+          link: 'payment.html?event=dimash&price=15000'
+        },
+        jazz: {
+          title: 'Astana Jazz Night — KazMedia Hall',
+          info: '22 марта 2026, 19:30 • от 8 500 ₸ • 320 свободных мест',
+          link: 'payment.html?event=jazz&price=8500'
+        },
+        standup: {
+          title: 'Stand‑up вечер в Astana Hub',
+          info: '5 апреля 2026, 19:00 • от 5 000 ₸ • 80 свободных мест',
+          link: 'payment.html?event=standup&price=5000'
+        },
+        barys: {
+          title: 'Матч “Барыс” на Barys Arena',
+          info: '10 апреля 2026, 19:30 • от 4 000 ₸ • 3 500 мест',
+          link: 'payment.html?event=barys&price=4000'
+        }
+      };
+
+      const mapEvents = document.querySelectorAll('.map-event');
+      const mapDetailTitle = document.getElementById('mapDetailTitle');
+      const mapDetailInfo = document.getElementById('mapDetailInfo');
+      const mapDetail = document.getElementById('mapDetail');
+
+      mapEvents.forEach((el) => {
+        el.addEventListener('click', () => {
+          mapEvents.forEach((m) => m.classList.remove('active'));
+          el.classList.add('active');
+          const id = el.getAttribute('data-event');
+          const data = eventsData[id];
+          if (data) {
+            mapDetailTitle.textContent = data.title;
+            mapDetailInfo.textContent = data.info;
+            const btn = mapDetail.querySelector('.btn-small-primary');
+            if (btn) btn.onclick = () => (location.href = data.link);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

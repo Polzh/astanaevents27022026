@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Astana Events — Все события</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg-primary: #0b0b10;
+        --accent-from: #ff2e63;
+        --accent-to: #ff6b6b;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --border: rgba(255, 255, 255, 0.1);
+        --text-main: #f5f5f5;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--text-main);
+        background: radial-gradient(circle at top, #1a1a25 0, #0b0b10 42%, #050509 100%);
+      }
+      a { color: inherit; text-decoration: none; }
+      button { font-family: inherit; border: none; background: none; cursor: pointer; }
+      .glass-card {
+        background:
+          radial-gradient(circle at top left, rgba(255,255,255,.08), transparent),
+          radial-gradient(circle at bottom right, rgba(255,255,255,.04), transparent),
+          var(--card-bg);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(18px);
+      }
+      .navbar {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        z-index: 20;
+        padding: 10px 16px;
+        background: rgba(0,0,0,.45);
+        border-bottom: 1px solid rgba(255,255,255,.1);
+        backdrop-filter: blur(16px);
+      }
+      .navbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, #ff2e63, #ff6b6b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        box-shadow: 0 0 22px rgba(255,46,99,.7);
+      }
+      .nav-links {
+        display: flex;
+        gap: 16px;
+        font-size: 14px;
+      }
+      .nav-link { color: rgba(255,255,255,.75); }
+      .nav-link:hover { color: #fff; }
+      .nav-cta {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: linear-gradient(120deg,#ff2e63,#ff6b6b);
+        color: #fff;
+        font-weight: 600;
+      }
+      .nav-burger { display:none; }
+
+      main { padding-top: 70px; }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 16px 24px;
+      }
+
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0,1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      .filters label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .filters input, .filters select {
+        border-radius: 999px;
+        padding: 6px 10px;
+        border: 1px solid rgba(255,255,255,.25);
+        background: rgba(0,0,0,.5);
+        color: #fff;
+        font-size: 13px;
+        outline: none;
+      }
+      .event-list {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 14px;
+      }
+      .event-card {
+        border-radius: 18px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .event-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .event-meta {
+        font-size: 12px;
+        color: rgba(255,255,255,.75);
+      }
+      .event-meta span.label {
+        color: rgba(255,255,255,.5);
+      }
+      .event-footer {
+        margin-top: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+      }
+      .badge {
+        border-radius: 999px;
+        padding: 2px 8px;
+        background: rgba(255,255,255,.08);
+        font-size: 11px;
+      }
+      .btn-small {
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        background: linear-gradient(120deg,#ff2e63,#ff6b6b);
+        color: #fff;
+      }
+      @media (max-width: 1023px) {
+        .event-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      }
+      @media (max-width: 767px) {
+        .event-list { grid-template-columns: minmax(0,1fr); }
+        .filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <button onclick="location.href='index.html'" style="display:flex;align-items:center;gap:8px;">
+          <div class="logo-circle">🎟</div>
+          <div style="font-size:13px;font-weight:600;">Astana Events</div>
+        </button>
+        <nav class="nav-links">
+          <button class="nav-link" onclick="location.href='index.html'">Главная</button>
+          <button class="nav-link" onclick="location.href='events.html'">Все события</button>
+          <button class="nav-link" onclick="location.href='auth.html'">Войти</button>
+          <button class="nav-cta" onclick="location.href='pay.html'">Купить билет</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <h1 style="font-size:22px;margin:10px 0 6px;">Все события</h1>
+        <p style="font-size:13px;color:rgba(255,255,255,.7);margin:0 0 12px;">
+          Фильтруйте и сортируйте мероприятия по стоимости, длительности и типу.
+        </p>
+
+        <div class="glass-card" style="border-radius:18px;padding:10px 12px;margin-bottom:14px;">
+          <div class="filters">
+            <label>
+              Цена от (₸)
+              <input type="number" id="priceMin" placeholder="0" />
+            </label>
+            <label>
+              Цена до (₸)
+              <input type="number" id="priceMax" placeholder="100000" />
+            </label>
+            <label>
+              Длительность от (ч)
+              <input type="number" id="durMin" placeholder="1" />
+            </label>
+            <label>
+              Сортировка
+              <select id="sortSelect">
+                <option value="price-asc">Цена ↑</option>
+                <option value="price-desc">Цена ↓</option>
+                <option value="dur-asc">Длительность ↑</option>
+                <option value="dur-desc">Длительность ↓</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="eventsContainer" class="event-list"></div>
+      </div>
+    </main>
+
+    <script>
+      // "прошлогодние" (фиктивные) данные
+      const events = [
+        { id:1, title:'Концерт Димаша', place:'Астана Арена', date:'15.03.2025', price:15000, duration:3, type:'concert' },
+        { id:2, title:'Astana Music Fest', place:'EXPO', date:'30.06.2025', price:12000, duration:6, type:'festival' },
+        { id:3, title:'Театр: «Ночной город»', place:'ГАТОБ', date:'18.02.2025', price:7000, duration:2, type:'theatre' },
+        { id:4, title:'Stand‑up вечер', place:'Astana Hub', date:'05.04.2025', price:5000, duration:2, type:'standup' },
+        { id:5, title:'Киноночь в парке', place:'Central Park', date:'12.07.2025', price:3500, duration:5, type:'cinema' },
+        { id:6, title:'EDM Night', place:'Silk Way Club', date:'20.05.2025', price:10000, duration:4, type:'concert' },
+        { id:7, title:'Astana Marathon Expo', place:'Barys Arena', date:'07.09.2025', price:2000, duration:8, type:'sport' },
+        { id:8, title:'Business Meetup', place:'Astana Hub', date:'25.03.2025', price:9000, duration:3, type:'business' },
+        { id:9, title:'Jazz & Wine Night', place:'Sky Lounge', date:'03.04.2025', price:11000, duration:3, type:'concert' }
+      ];
+
+      const container = document.getElementById('eventsContainer');
+      const priceMinEl = document.getElementById('priceMin');
+      const priceMaxEl = document.getElementById('priceMax');
+      const durMinEl = document.getElementById('durMin');
+      const sortEl = document.getElementById('sortSelect');
+
+      function render() {
+        const minP = parseInt(priceMinEl.value || '0', 10);
+        const maxP = parseInt(priceMaxEl.value || '9999999', 10);
+        const minD = parseInt(durMinEl.value || '0', 10);
+        let list = events.filter(e =>
+          e.price >= minP &&
+          e.price <= maxP &&
+          e.duration >= minD
+        );
+
+        const sort = sortEl.value;
+        if (sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
+        if (sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
+        if (sort === 'dur-asc') list.sort((a,b)=>a.duration-b.duration);
+        if (sort === 'dur-desc') list.sort((a,b)=>b.duration-a.duration);
+
+        container.innerHTML = '';
+        list.forEach(e => {
+          const card = document.createElement('article');
+          card.className = 'glass-card event-card';
+          card.innerHTML = `
+            <div class="event-title">${e.title}</div>
+            <div class="event-meta">
+              <span class="label">Место: </span>${e.place}
+            </div>
+            <div class="event-meta">
+              <span class="label">Дата: </span>${e.date}
+            </div>
+            <div class="event-meta">
+              <span class="label">Стоимость: </span>${e.price.toLocaleString('ru-RU')} ₸
+            </div>
+            <div class="event-meta">
+              <span class="label">Длительность: </span>${e.duration} ч
+            </div>
+            <div class="event-footer">
+              <span class="badge">Тип: ${e.type}</span>
+              <button class="btn-small" onclick="location.href='pay.html'">
+                Купить
+              </button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      [priceMinEl, priceMaxEl, durMinEl, sortEl].forEach(el => {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      render();
+    </script>
+  </body>
+</html>
